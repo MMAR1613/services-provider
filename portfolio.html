@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="View the portfolio showcasing our best work in Web Design, Graphic Design, Video Editing, and Logo creation.">
+    <title>Portfolio | Services Provider</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(7, 40, 74, 0.9) 0%, rgba(7, 40, 74, 0.2) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: var(--transition-normal);
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.08);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-title {
+            color: var(--bg-main);
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            transform: translateY(20px);
+            transition: var(--transition-normal);
+        }
+
+        .portfolio-category {
+            color: var(--accent);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transform: translateY(20px);
+            transition: var(--transition-normal);
+            transition-delay: 0.05s;
+        }
+
+        .portfolio-item:hover .portfolio-title,
+        .portfolio-item:hover .portfolio-category {
+            transform: translateY(0);
+        }
+
+        /* Filter alignment */
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--primary-light);
+            color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition-fast);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: var(--bg-main);
+            box-shadow: var(--shadow-sm);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-layer-group"></i> Services<span>Provider</span>
+            </a>
+
+            <button class="mobile-toggle" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="portfolio.html" class="nav-link active">Portfolio</a>
+                <a href="contact.html" class="btn btn-primary btn-nav">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="hero bg-light" style="padding: 10rem 0 5rem; text-align: center;">
+        <div class="container">
+            <h1 class="fade-in-up">Our <span class="text-gradient">Masterpieces</span></h1>
+            <p class="fade-in-up" style="max-width: 600px; margin: 0 auto;">Browse through our curated selection of
+                high-impact websites, compelling visual graphics, and engaging video trims.</p>
+        </div>
+    </section>
+
+    <!-- Portfolio Gallery -->
+    <section>
+        <div class="container">
+
+            <div class="portfolio-filters fade-in-up">
+                <button class="filter-btn active">All Work</button>
+                <button class="filter-btn">Web Design</button>
+                <button class="filter-btn">Video Editing</button>
+                <button class="filter-btn">Graphic Design</button>
+            </div>
+
+            <div class="portfolio-grid">
+
+                <!-- Item 1 -->
+                <div class="portfolio-item fade-in-up">
+                    <div class="portfolio-img"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">FinTech SaaS Platform</h3>
+                        <span class="portfolio-category">Web Design</span>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="portfolio-item fade-in-up" style="transition-delay: 0.1s;">
+                    <div class="portfolio-img"><i class="fa-solid fa-clapperboard"></i></div>
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Real Estate Promos</h3>
+                        <span class="portfolio-category">Video Editing</span>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="portfolio-item fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="portfolio-img"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Tech Startup Identity</h3>
+                        <span class="portfolio-category">Logo Design</span>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="portfolio-item fade-in-up">
+                    <div class="portfolio-img"><i class="fa-solid fa-image"></i></div>
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Gaming YT Channel Art</h3>
+                        <span class="portfolio-category">Banner & Thumbnail Design</span>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="portfolio-item fade-in-up" style="transition-delay: 0.1s;">
+                    <div class="portfolio-img"><i class="fa-solid fa-desktop"></i></div>
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">E-Commerce Storefront</h3>
+                        <span class="portfolio-category">Web Design</span>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="portfolio-item fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="portfolio-img"><i class="fa-solid fa-film"></i></div>
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Vlog Color Grading</h3>
+                        <span class="portfolio-category">Video Editing</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="text-align: center; margin-top: 4rem;" class="fade-in-up">
+                <p style="margin-bottom: 1.5rem;">Impressed by what you see?</p>
+                <a href="contact.html" class="btn btn-primary">Start Your Project</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo footer-logo">
+                        <i class="fa-solid fa-layer-group"></i> Services<span>Provider</span>
+                    </a>
+                    <p class="footer-desc">A premium multiple service provider company delivering excellence in Web
+                        Design, Video Editing, and Graphic creation.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Web Design</a></li>
+                        <li><a href="services.html">Video Editing</a></li>
+                        <li><a href="services.html">Graphic Design</a></li>
+                        <li><a href="services.html">Cyber Security</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fa-solid fa-envelope"></i> muhmammadahmad1613@gmail.com</li>
+                        <li><i class="fa-solid fa-phone"></i> 03449596394</li>
+                        <li><i class="fa-solid fa-location-dot"></i> Global Remote Service</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> Services Provider. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/923449596394" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JS -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
